@@ -6,6 +6,8 @@ import { GiMusicalNotes } from 'react-icons/gi'
 import Settings from './components/settings'
 import patchLibraryApp from './lib/patchLibraryApp'
 import patchContextMenu from './lib/patchContextMenu'
+import patchBootMusic from './lib/bootMusic'
+import patchHeroShow from './lib/heroShow'
 import ChangeTheme from './components/changeTheme'
 import {
   AudioLoaderCompatState,
@@ -56,6 +58,9 @@ export default definePlugin(() => {
       }
     )
 
+  const unpatchBootMusic = patchBootMusic()
+  const unpatchHeroShow = patchHeroShow()
+
   return {
     name,
     titleView: <div className={staticClasses.Title}>{name}</div>,
@@ -66,6 +71,8 @@ export default definePlugin(() => {
       routerHook.removePatch('/library/app/:appid', libraryPatch)
       routerHook.removeRoute('/gamethememusic/:appid')
       patchedMenu?.unpatch()
+      unpatchBootMusic()
+      unpatchHeroShow()
     }
   }
 })

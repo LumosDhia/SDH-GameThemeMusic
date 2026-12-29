@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useAudioLoaderCompatState } from '../state/AudioLoaderCompatState'
+import { heldAudios, themeAudios } from '../lib/bootMusic'
 
 const useAudioPlayer = (
   audioUrl: string | undefined
@@ -20,6 +21,7 @@ const useAudioPlayer = (
   const audioPlayer: HTMLAudioElement = useMemo(() => {
     const audio = new Audio()
     audio.preload = 'auto'
+    themeAudios.add(audio)
     return audio
   }, [])
 
@@ -62,6 +64,7 @@ const useAudioPlayer = (
   }
 
   function pause() {
+    if (heldAudios.has(audioPlayer)) return
     if (!audioPlayer.paused && !audioPlayer.ended) {
       audioPlayer.pause()
       setIsPlaying(false)
@@ -69,6 +72,7 @@ const useAudioPlayer = (
   }
 
   function stop() {
+    if (heldAudios.has(audioPlayer)) return
     if (!audioPlayer.paused || audioPlayer.currentTime > 0) {
       audioPlayer.pause()
       audioPlayer.currentTime = 0
@@ -87,7 +91,10 @@ const useAudioPlayer = (
 
   function unload() {
     stop()
-    audioPlayer.src = ''
+    if (!heldAudios.has(audioPlayer)) {
+      audioPlayer.src = ''
+      themeAudios.delete(audioPlayer)
+    }
     setIsPlaying(false)
     setIsReady(false)
     setOnThemePage(false)

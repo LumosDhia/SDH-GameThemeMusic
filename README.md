@@ -2,6 +2,14 @@
 
 # Occasionally Maintained.
 
+## LumosDhia fork
+
+Fork of [MegalonVII/SDH-GameThemeMusic](https://github.com/MegalonVII/SDH-GameThemeMusic) with three additions:
+
+- The theme keeps playing while a game boots, from the same second, and fades out once the game window has focus.
+- Hero pictures rotate every 7 seconds on the home screen and game pages. Put `<appid>_slide1.jpg`, `<appid>_slide2.jpg` and so on in `userdata/<id>/config/grid`.
+- After 60 seconds without input, the trailer of the shown game plays in place of the hero picture. Any button stops it. Save it as `<appid>_trailer.png` in the same folder: an H.264 MP4 file with a `.png` name, because Steam only serves image extensions from there.
+
 ## A Continuation Fork
 
 This is a fork from me of this plugin meant to be a continuation of the plugin itself. In case any issues arise I will try my best to work at this, though per licensing contributions are always welcome.
